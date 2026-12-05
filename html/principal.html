@@ -4,7 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nexus Games</title>
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style.css?v=4">
+  <link rel="stylesheet" href="../css/cuenta.css">
+  <script src="../js/juegos.js?v=2" defer></script>
+  <script src="../js/inicio.js?v=1" defer></script>
+  <script src="../js/busqueda.js" defer></script>
+  <script src="../js/cuenta.js?v=2" defer></script>
 </head>
 <body>
   <header>
@@ -21,6 +26,9 @@
     <div class="botones">
       <a class="btn-login" href="login.html">Iniciar Sesión</a>
       <a class="btn-register" href="register.html">Registrarse</a>
+      <a class="account" href="login.html" hidden>Mi Cuenta</a>
+      <a class="btn-add-game admin-option" href="crear_juego.html" hidden>Agregar juego</a>
+      <a class="btn-add-game admin-option" href="inventario_tiendas.html" hidden>Ver inventario de tiendas</a>
     </div>
   </header>
 
@@ -35,14 +43,9 @@
   <section class="recomendados">
     <h2>Títulos recomendados</h2>
 
-    <div class="tarjetas">
-      <div class="tarjeta">
-        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=500&q=80" alt="Elden Ring">
-        <h3>Elden Ring</h3>
-        <p>Un gran mundo abierto lleno de aventuras y enemigos.</p>
-        <strong>$70</strong>
-        <a href="#">Ver detalles</a>
-      </div>
+    <div id="featured-games" class="tarjetas" aria-live="polite">
+      <p class="featured-status">Cargando juegos destacados...</p>
+    </div>
   </section>
 
   <footer class="footer">
@@ -81,17 +84,15 @@
 
       <div class="footer-columna">
         <h3>Catálogo</h3>
-        <a href="#">Videojuegos</a>
+        <a href="catalogo.html">Videojuegos</a>
       </div>
       <div class="footer-columna">
         <h3>Soporte</h3>
         <a href="#">Contáctanos</a>
-        <a href="#">Envíos</a>
       </div>
       <div class="footer-columna">
         <h3>Síguenos</h3>
-        <a href="#">Facebook</a>
-        <a href="#">Instagram</a>
+        <a href="https://www.instagram.com/simon.___1111/">Instagram</a>
       </div>
     </div>
 

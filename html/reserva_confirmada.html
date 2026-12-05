@@ -10,6 +10,8 @@
     <title>Reserva confirmada</title>
 
     <link rel="stylesheet" href="../css/reserva_confirmada.css">
+    <link rel="stylesheet" href="../css/cuenta.css">
+    <script src="../js/cuenta.js" defer></script>
 
 </head>
 
@@ -19,18 +21,23 @@
 
     <div class="menu">☰</div>
 
-    <div class="logo">🎮</div>
+    <a class="logo" href="principal.html" aria-label="Nexus Games, inicio">
+        <img src="https://play-lh.googleusercontent.com/cyRQ4zDZ8dNnnCb-hkenWA00Dp96eNhk5L8EfdTC_myJy1bjIyTAz5hV0eXoYYVdTXaCXYVQo_CK0kpgZ4HtPu4" alt="">
+    </a>
 
     <h2>NEXUS GAMES</h2>
 
-    <input
-        class="buscar"
-        placeholder="🔍 Buscar juegos..."
-    >
+    <form action="Busqued.html" method="get">
+        <input
+            class="buscar"
+            type="search"
+            name="q"
+            placeholder="🔍 Buscar juegos..."
+            aria-label="Buscar juegos"
+        >
+    </form>
 
-    <button class="cuenta">
-        Mi Cuenta
-    </button>
+    <a class="cuenta account" href="login.html">Mi Cuenta</a>
 
 </header>
 
@@ -154,9 +161,7 @@
     </section>
 
 
-    <button class="inicio">
-        Volver al inicio
-    </button>
+    <a class="inicio" href="principal.html">Volver al inicio</a>
 
 </main>
 

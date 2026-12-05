@@ -111,11 +111,33 @@ body {
 	object-fit: cover;
 }
 
+.game-cover-placeholder {
+	display: grid;
+	width: 100%;
+	height: 152px;
+	place-items: center;
+	background: linear-gradient(135deg, #21183a, #111827);
+	color: #c7a3ff;
+	font-size: 42px;
+	font-weight: 700;
+}
+
 .game-info { position: relative; min-height: 83px; padding: 9px 10px 10px; }
 .game-info small { color: #aeb6c8; font-size: 8px; }
 .game-info h2 { margin: 5px 0 7px; font-size: 12px; }
 .game-info strong { color: var(--text); font-size: 11px; }
-.game-info button { float: right; border: 0; padding: 5px 7px; background: var(--purple); color: var(--text); font-size: 8px; cursor: pointer; }
+.game-info .detail-link { float: right; padding: 5px 7px; background: var(--purple); color: var(--text); font-size: 8px; text-decoration: none; }
+.delete-button { margin-left: 8px; padding: 5px 7px; border: 0; background: #a83246; color: var(--text); font-size: 8px; cursor: pointer; }
+.delete-button:disabled { cursor: wait; opacity: .7; }
+
+.catalog-status {
+	grid-column: 1 / -1;
+	margin: 0;
+	padding: 18px 0;
+	color: var(--muted);
+}
+
+.catalog-status.is-error { color: #ff8d9b; }
 
 .pagination { display: flex; justify-content: center; align-items: center; gap: 8px; width: fit-content; margin: 30px auto 0; padding: 7px; border: 1px solid var(--line); background: #0c1220; }
 .pagination a { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--line); color: var(--muted); font-size: 12px; text-decoration: none; transition: .2s; }
@@ -132,4 +154,5 @@ body {
 	.brand span { display: none; }
 	.games { grid-template-columns: 1fr; }
 	.game-card > img { height: 190px; }
+	.game-cover-placeholder { height: 190px; }
 }

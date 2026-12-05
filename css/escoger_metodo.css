@@ -6,60 +6,71 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #101116;
+    background: #05070d;
     color: white;
     min-height: 100vh;
 }
 
-/* BARRA */
-
-.navbar {
-    height: 75px;
+.topbar {
+    height: 74px;
     display: flex;
     align-items: center;
-    gap: 20px;
-    padding: 0 35px;
-    background: #292d36;
-    border-bottom: 1px solid #414650;
+    gap: 24px;
+    padding: 0 28px;
+    border-bottom: 1px solid #151e2e;
+    background: #0c1220;
 }
 
-.menu {
-    font-size: 25px;
-}
-
-.logo {
-    width: 38px;
-    height: 38px;
-    background: white;
-    color: black;
-    border-radius: 8px;
+.brand {
     display: flex;
-    justify-content: center;
     align-items: center;
+    gap: 8px;
+    color: #f4f7ff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .9px;
+    text-decoration: none;
+    white-space: nowrap;
 }
 
-.navbar h2 {
-    font-size: 20px;
+.brand-mark {
+    display: block;
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
 }
 
-.buscar {
+.search {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    width: min(320px, 45%);
+    height: 30px;
     margin-left: auto;
-    width: 270px;
-    height: 40px;
-    padding: 10px;
-    border-radius: 8px;
-    border: 1px solid #4c515d;
-    background: #1d2027;
-    color: white;
+    padding: 0 10px;
+    border: 1px solid #263249;
+    color: #929bad;
 }
 
-.cuenta {
-    padding: 12px 20px;
-    border: none;
-    border-radius: 8px;
-    background: #d8d0ff;
-    color: #29233c;
-    font-weight: bold;
+.search input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #f4f7ff;
+    font-size: 11px;
+}
+
+.search input::placeholder { color: #758096; }
+
+.account {
+    padding: 7px 12px;
+    background: #8338ec;
+    color: #f4f7ff;
+    font-size: 10px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
 }
 
 /* CONTENIDO */
@@ -79,9 +90,9 @@ main {
     gap: 18px;
     padding: 20px;
     margin-bottom: 35px;
-    border: 1px solid #4b525d;
-    border-radius: 14px;
-    background: #252a33;
+    border: 1px solid #263249;
+    border-radius: 8px;
+    background: #111827;
 }
 
 .portada {
@@ -110,6 +121,10 @@ main {
     object-fit: cover;
     display: block;
     border-radius: 8px;
+}
+
+.portada img[hidden] {
+    display: none;
 }
 
 .informacion {
@@ -169,19 +184,14 @@ h1 {
     display: flex;
     flex-direction: column;
 
-    border: 1px solid #48515f;
-    border-radius: 15px;
-
-    background: linear-gradient(
-        145deg,
-        #303742,
-        #1c2027
-    );
+    border: 1px solid #263249;
+    border-radius: 8px;
+    background: #111827;
 }
 
 .tarjeta.seleccionada {
-    border: 2px solid #aaa0ff;
-    box-shadow: 0 0 15px #aaa0ff33;
+    border: 2px solid #8338ec;
+    box-shadow: 0 0 15px #8338ec33;
 }
 
 .icono {
@@ -193,8 +203,8 @@ h1 {
     justify-content: center;
     align-items: center;
 
-    background: #d0d4df;
-    color: #222;
+    background: #251b38;
+    color: #c7a3ff;
     border-radius: 10px;
     font-size: 23px;
 }
@@ -225,25 +235,25 @@ h1 {
     margin-right: 8px;
 }
 
-.tarjeta button {
+.tarjeta .boton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     margin-top: auto;
     height: 48px;
+    text-decoration: none;
 
     border: none;
     border-radius: 8px;
 
-    background: #d8d0ff;
-    color: #28223a;
+    background: #8338ec;
+    color: white;
 
     font-weight: bold;
     cursor: pointer;
 }
 
 @media (max-width: 750px) {
-
-    .buscar {
-        display: none;
-    }
 
     .opciones {
         grid-template-columns: 1fr;
@@ -252,4 +262,10 @@ h1 {
     .juego {
         align-items: flex-start;
     }
+}
+
+@media (max-width: 460px) {
+    .topbar { gap: 12px; padding: 0 16px; }
+    .brand span { display: none; }
+    .search { width: auto; flex: 1; }
 }

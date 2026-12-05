@@ -1,0 +1,47 @@
+.account-panel {
+    position: fixed;
+    z-index: 10;
+    top: 82px;
+    right: 20px;
+    width: 260px;
+    padding: 18px;
+    border: 1px solid #3e3657;
+    border-radius: 10px;
+    background: #101a2a;
+    color: white;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    font-family: Arial, sans-serif;
+}
+
+.account-panel[hidden] {
+    display: none;
+}
+
+.account-panel strong {
+    display: block;
+    margin-bottom: 12px;
+    color: #c7a3ff;
+}
+
+.account-panel p {
+    margin: 8px 0;
+    color: #dfe6ff;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.account-panel .account-message {
+    color: #ff8d9b;
+}
+
+.account-logout {
+    width: 100%;
+    margin-top: 10px;
+    background: #8b5cf6;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 14px;
+}

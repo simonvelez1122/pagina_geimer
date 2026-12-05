@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear tienda | Nexus Games</title>
+    <link rel="stylesheet" href="../css/inventario_tiendas.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../js/inventario_tiendas.js?v=3" defer></script>
+</head>
+<body>
+    <main class="admin-page admin-page--narrow">
+        <header class="page-heading">
+            <div>
+                <p class="eyebrow">
+                    <a class="admin-brand" href="principal.html" aria-label="Nexus Games, inicio">
+                        <img src="https://play-lh.googleusercontent.com/cyRQ4zDZ8dNnnCb-hkenWA00Dp96eNhk5L8EfdTC_myJy1bjIyTAz5hV0eXoYYVdTXaCXYVQo_CK0kpgZ4HtPu4" alt="">
+                        <span>NEXUS GAMES</span>
+                    </a>
+                    <span aria-hidden="true">/</span> ADMINISTRACIÓN
+                </p>
+                <h1>Crear tienda</h1>
+                <p class="page-intro">Registra una tienda para que pueda seleccionarse al reservar juegos.</p>
+            </div>
+            <nav class="heading-actions" aria-label="Navegación">
+                <a class="back-link" href="inventario_tiendas.html">Volver al inventario</a>
+            </nav>
+        </header>
+
+        <form id="create-store-form" class="content-panel store-form">
+            <div class="section-heading">
+                <div>
+                    <p class="section-number">01 · NUEVA TIENDA</p>
+                    <h2>Datos de la tienda</h2>
+                </div>
+            </div>
+
+            <label class="field" for="store-name">
+                <span class="field-label">Nombre <span class="required">OBLIGATORIO</span></span>
+                <input id="store-name" name="nombre" type="text" maxlength="150" placeholder="Ej. Nexus Games Centro" autocomplete="organization" required>
+            </label>
+
+            <label class="field" for="store-address">
+                <span class="field-label">Dirección <span class="required">OBLIGATORIO</span></span>
+                <input id="store-address" name="direccion" type="text" maxlength="255" placeholder="Ej. Calle 10 # 20-30" autocomplete="street-address" required>
+            </label>
+
+            <label class="field" for="store-city">
+                <span class="field-label">Ciudad <span class="required">OBLIGATORIO</span></span>
+                <input id="store-city" name="ciudad" type="text" maxlength="100" placeholder="Ej. Bogotá" autocomplete="address-level2" required>
+            </label>
+
+            <label class="field" for="store-contact">
+                <span class="field-label">Datos de contacto</span>
+                <input id="store-contact" name="datos_contacto" type="text" maxlength="255" placeholder="Teléfono, correo electrónico u otro medio de contacto" autocomplete="tel">
+            </label>
+
+            <p id="page-status" class="status-message" role="status" aria-live="polite" hidden></p>
+
+            <div class="form-actions">
+                <a class="back-link" href="inventario_tiendas.html">Cancelar</a>
+                <button id="submit-store" class="primary-button" type="submit">Guardar tienda</button>
+            </div>
+        </form>
+    </main>
+</body>
+</html>

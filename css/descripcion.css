@@ -6,47 +6,70 @@
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background: #080b12;
+    background: #05070d;
     color: white;
 }
 
-/* ENCABEZADO */
-
-header {
-    height: 70px;
-    background: #111827;
+.topbar {
+    height: 74px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 0 8%;
-    border-bottom: 1px solid #26344f;
+    gap: 24px;
+    padding: 0 28px;
+    border-bottom: 1px solid #151e2e;
+    background: #0c1220;
 }
 
-.logo {
+.brand {
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-weight: bold;
-    font-size: 18px;
-}
-
-.logo span {
-    color: #ffffff;
-}
-
-nav {
-    display: flex;
-    gap: 30px;
-}
-
-nav a {
-    color: #cbd5e1;
+    gap: 8px;
+    color: #f4f7ff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .9px;
     text-decoration: none;
-    font-size: 14px;
+    white-space: nowrap;
 }
 
-nav a:hover {
-    color: white;
+.brand-mark {
+    display: block;
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.search {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    width: min(320px, 45%);
+    height: 30px;
+    margin-left: auto;
+    padding: 0 10px;
+    border: 1px solid #263249;
+    color: #929bad;
+}
+
+.search input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #f4f7ff;
+    font-size: 11px;
+}
+
+.search input::placeholder { color: #758096; }
+
+.account {
+    padding: 7px 12px;
+    background: #8338ec;
+    color: #f4f7ff;
+    font-size: 10px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
 }
 
 
@@ -63,15 +86,16 @@ main {
 
 .juego {
     background: #111827;
-    border-radius: 10px;
+    border: 1px solid #263249;
+    border-radius: 8px;
     overflow: hidden;
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5);
 }
 
 
 /* IMAGEN */
 
 .imagen {
+    position: relative;
     width: 100%;
     height: 350px;
     overflow: hidden;
@@ -84,6 +108,23 @@ main {
     display: block;
 }
 
+.image-placeholder {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+    background: linear-gradient(135deg, #21183a, #111827);
+    color: #c7a3ff;
+    font-size: clamp(24px, 5vw, 52px);
+    font-weight: 700;
+    text-align: center;
+}
+
+.imagen img[hidden],
+.image-placeholder[hidden] {
+    display: none;
+}
+
 
 /* INFORMACIÓN */
 
@@ -92,7 +133,8 @@ main {
 }
 
 .categoria {
-    background: #2563eb;
+    background: #251b38;
+    color: #c7a3ff;
     padding: 5px 12px;
     border-radius: 5px;
     font-size: 12px;
@@ -118,18 +160,19 @@ h1 {
     margin: 20px 0;
 }
 
-button {
+.botones a {
+    display: inline-block;
     background: transparent;
-    border: 1px solid #71809b;
+    border: 1px solid #263249;
     color: white;
     padding: 10px 18px;
     border-radius: 5px;
-    cursor: pointer;
+    text-decoration: none;
 }
 
-button:hover {
-    background: #2563eb;
-    border-color: #2563eb;
+.botones a:hover {
+    background: #8338ec;
+    border-color: #8338ec;
 }
 
 
@@ -152,7 +195,7 @@ button:hover {
 .tarjeta {
     flex: 1;
     background: #111827;
-    border: 1px solid #263b5c;
+    border: 1px solid #263249;
     border-radius: 8px;
     padding: 22px;
 }
@@ -167,6 +210,7 @@ button:hover {
     font-size: 13px;
     margin: 9px 0;
     line-height: 1.4;
+    white-space: pre-line;
 }
 
 .tarjeta strong {
@@ -178,12 +222,9 @@ button:hover {
 
 @media (max-width: 700px) {
 
-    header {
-        padding: 0 20px;
-    }
-
-    nav {
-        display: none;
+    .topbar {
+        padding: 0 16px;
+        gap: 12px;
     }
 
     main {
@@ -201,4 +242,9 @@ button:hover {
     .contenedor-requisitos {
         flex-direction: column;
     }
+}
+
+@media (max-width: 460px) {
+    .brand span { display: none; }
+    .search { width: auto; flex: 1; }
 }

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agregar nuevo juego | Nexus Games</title>
+    <link rel="stylesheet" href="../css/crear_juego.css?v=2">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../js/juegos.js?v=2" defer></script>
+    <script src="../js/crear_juego.js?v=3" defer></script>
+</head>
+<body>
+    <main class="admin-page">
+        <header class="page-heading">
+            <div>
+                <p class="eyebrow">
+                    <a class="admin-brand" href="principal.html" aria-label="Nexus Games, inicio">
+                        <img src="https://play-lh.googleusercontent.com/cyRQ4zDZ8dNnnCb-hkenWA00Dp96eNhk5L8EfdTC_myJy1bjIyTAz5hV0eXoYYVdTXaCXYVQo_CK0kpgZ4HtPu4" alt="">
+                        <span>NEXUS GAMES</span>
+                    </a>
+                    <span aria-hidden="true">/</span> CATÁLOGO
+                </p>
+                <h1>Agregar nuevo juego</h1>
+                <p class="page-intro">Completa la ficha para incorporarla al catálogo de Nexus Games.</p>
+            </div>
+            <div class="heading-actions">
+                <a class="back-link" href="principal.html">Volver al inicio</a>
+                <button class="publish-button" type="submit" form="game-form">Publicar juego</button>
+            </div>
+        </header>
+
+        <form id="game-form" class="game-form" action="../php/crear_juego.php" method="post" enctype="multipart/form-data">
+            <section class="form-section" aria-labelledby="media-title">
+                <div class="section-heading">
+                    <span class="section-number">01 · MEDIOS</span>
+                    <h2 id="media-title">Identidad visual</h2>
+                    <p>Carga una portada. JPG, PNG o WebP; máximo 10 MB.</p>
+                </div>
+
+                <div class="media-layout">
+                    <label class="cover-upload" for="cover-file">
+                        <input id="cover-file" name="cover" type="file" accept="image/jpeg,image/png,image/webp">
+                        <span class="cover-placeholder">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.75h11.5A1.75 1.75 0 0 1 17.25 6.5v11A1.75 1.75 0 0 1 15.5 19.25h-11A1.75 1.75 0 0 1 2.75 17.5v-11A1.75 1.75 0 0 1 4.5 4.75Z"/><path d="m3.5 16 4.25-4.25 3 3 2.5-2.5 3.5 3.5M14.5 8.5h.01"/><path d="M19 4.75v5m-2.5-2.5h5"/></svg>
+                            <strong>Portada principal</strong>
+                            <small>Vertical · 1200 × 1600 px</small>
+                            <span class="upload-link">Examinar archivos</span>
+                        </span>
+                        <img id="cover-preview" class="cover-preview" alt="Vista previa de portada" hidden>
+                    </label>
+
+                </div>
+            </section>
+
+            <section class="form-section" aria-labelledby="details-title">
+                <div class="section-heading">
+                    <span class="section-number">02 · INFORMACIÓN</span>
+                    <h2 id="details-title">Detalles del juego</h2>
+                    <p>La información que verá el jugador en la ficha pública.</p>
+                </div>
+
+                <label class="field" for="game-title">
+                    <span class="field-label">Título <span class="required">OBLIGATORIO</span></span>
+                    <input id="game-title" name="title" type="text" maxlength="100" placeholder="Ej. Cyberpunk 2077" required>
+                </label>
+
+                <label class="field" for="game-description">
+                    <span class="field-label">Descripción completa</span>
+                    <textarea id="game-description" name="description" rows="3" maxlength="2000" placeholder="Escribe una descripción detallada de la historia, mecánicas principales, modos de juego y contenido incluido..."></textarea>
+                </label>
+
+                <label class="field" for="game-category">
+                    <span class="field-label">Categoría / género</span>
+                    <input id="game-category" name="category" type="text" maxlength="80" placeholder="Acción RPG">
+                </label>
+            </section>
+
+            <section class="form-section" aria-labelledby="commercial-title">
+                <div class="section-heading">
+                    <span class="section-number">03 · COMERCIAL</span>
+                    <h2 id="commercial-title">Precio y disponibilidad</h2>
+                    <p>Configura cómo y cuándo estará disponible en la tienda.</p>
+                </div>
+
+                <div class="field-grid">
+                    <label class="field" for="game-price">
+                        <span class="field-label">Precio <span class="required">OBLIGATORIO</span></span>
+                        <span class="input-prefix"><span>$</span><input id="game-price" name="price" type="number" min="0.01" step="0.01" placeholder="49.99" required></span>
+                    </label>
+                    <label class="field" for="game-discount">
+                        <span class="field-label">Descuento opcional</span>
+                        <span class="input-prefix"><input id="game-discount" name="discount" type="number" min="0" max="100" step="1" placeholder="10"><span>%</span></span>
+                    </label>
+                </div>
+
+                <label class="field" for="game-availability">
+                    <span class="field-label">Inventario o disponibilidad</span>
+                    <select id="game-availability" name="availability">
+                        <option value="digital">Ilimitado · Producto digital</option>
+                        <option value="limited">Unidades limitadas</option>
+                        <option value="out-of-stock">Agotado temporalmente</option>
+                    </select>
+                </label>
+
+                <label class="toggle-option" for="featured-game">
+                    <input id="featured-game" name="featured" type="checkbox">
+                    <span class="toggle-switch" aria-hidden="true"></span>
+                    <span>Juego destacado <small>Incluir en el inicio</small></span>
+                </label>
+            </section>
+
+            <section class="form-section" aria-labelledby="platforms-title">
+                <fieldset class="platform-fieldset">
+                    <legend id="platforms-title">Plataformas</legend>
+                    <div class="platform-options">
+                        <label class="platform-option"><input name="platforms[]" type="checkbox" value="PC" checked><span>PC</span></label>
+                        <label class="platform-option"><input name="platforms[]" type="checkbox" value="PlayStation 5" checked><span>PlayStation 5</span></label>
+                        <label class="platform-option"><input name="platforms[]" type="checkbox" value="Xbox Series"><span>Xbox Series</span></label>
+                        <label class="platform-option"><input name="platforms[]" type="checkbox" value="Nintendo Switch"><span>Nintendo Switch</span></label>
+                    </div>
+                </fieldset>
+
+                <label class="field requirements-field" for="system-requirements">
+                    <span class="field-label">Requisitos del sistema</span>
+                    <textarea id="system-requirements" name="requirements" rows="3" placeholder="Mínimos: Windows 11 · Intel i5-10400 · 16 GB RAM · RTX 2060 · 80 GB&#10;Recomendados: Intel i7-12700 · 32 GB RAM · RTX 4070"></textarea>
+                    <small class="field-hint">Incluye requisitos mínimos y recomendados para PC.</small>
+                </label>
+            </section>
+
+            <div id="form-status" class="form-status" role="status" aria-live="polite" hidden></div>
+        </form>
+    </main>
+</body>
+</html>

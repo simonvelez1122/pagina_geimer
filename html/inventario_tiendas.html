@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario de tiendas | Nexus Games</title>
+    <link rel="stylesheet" href="../css/inventario_tiendas.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../js/inventario_tiendas.js?v=3" defer></script>
+</head>
+<body>
+    <main class="admin-page">
+        <header class="page-heading">
+            <div>
+                <p class="eyebrow">
+                    <a class="admin-brand" href="principal.html" aria-label="Nexus Games, inicio">
+                        <img src="https://play-lh.googleusercontent.com/cyRQ4zDZ8dNnnCb-hkenWA00Dp96eNhk5L8EfdTC_myJy1bjIyTAz5hV0eXoYYVdTXaCXYVQo_CK0kpgZ4HtPu4" alt="">
+                        <span>NEXUS GAMES</span>
+                    </a>
+                    <span aria-hidden="true">/</span> ADMINISTRACIÓN
+                </p>
+                <h1>Inventario de tiendas</h1>
+                <p class="page-intro">Consulta las tiendas registradas para las reservas de videojuegos.</p>
+            </div>
+            <nav class="heading-actions" aria-label="Acciones de tiendas">
+                <a class="back-link" href="principal.html">Volver al inicio</a>
+                <a class="primary-button" href="crear_tienda.html">Crear tienda</a>
+            </nav>
+        </header>
+
+        <section class="content-panel" aria-labelledby="stores-title">
+            <div class="section-heading">
+                <div>
+                    <p class="section-number">01 · TIENDAS</p>
+                    <h2 id="stores-title">Tiendas registradas</h2>
+                </div>
+                <span id="store-count" class="count-badge">Cargando...</span>
+            </div>
+
+            <p id="page-status" class="status-message" role="status" aria-live="polite" hidden></p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">ID</th>
+                            <th scope="col">Nombre de la tienda</th>
+                            <th scope="col">Dirección</th>
+                            <th scope="col">Ciudad</th>
+                            <th scope="col">Datos de contacto</th>
+                            <th scope="col">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stores-table-body">
+                        <tr>
+                            <td class="table-placeholder" colspan="6">Cargando tiendas...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

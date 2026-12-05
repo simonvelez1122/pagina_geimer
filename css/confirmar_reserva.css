@@ -6,70 +6,70 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #101116;
+    background: #05070d;
     color: white;
 }
 
-/* NAVBAR */
-
-.navbar {
-    height: 75px;
+.topbar {
+    height: 74px;
     display: flex;
     align-items: center;
-    gap: 20px;
-    padding: 0 35px;
-
-    background: #292d36;
-
-    border-bottom: 1px solid #414650;
+    gap: 24px;
+    padding: 0 28px;
+    border-bottom: 1px solid #151e2e;
+    background: #0c1220;
 }
 
-.menu {
-    font-size: 25px;
-}
-
-.logo {
-    width: 38px;
-    height: 38px;
-
+.brand {
     display: flex;
     align-items: center;
-    justify-content: center;
-
-    border-radius: 8px;
-
-    background: white;
-    color: black;
+    gap: 8px;
+    color: #f4f7ff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .9px;
+    text-decoration: none;
+    white-space: nowrap;
 }
 
-.navbar h2 {
-    font-size: 20px;
+.brand-mark {
+    display: block;
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
 }
 
-.buscar {
+.search {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    width: min(320px, 45%);
+    height: 30px;
     margin-left: auto;
-
-    width: 270px;
-    height: 40px;
-
-    padding: 10px;
-
-    border-radius: 8px;
-    border: 1px solid #4c515d;
-
-    background: #1d2027;
-    color: white;
+    padding: 0 10px;
+    border: 1px solid #263249;
+    color: #929bad;
 }
 
-.cuenta {
-    padding: 12px 20px;
+.search input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #f4f7ff;
+    font-size: 11px;
+}
 
-    border: none;
-    border-radius: 8px;
+.search input::placeholder { color: #758096; }
 
-    background: #d8d0ff;
-
-    font-weight: bold;
+.account {
+    padding: 7px 12px;
+    background: #8338ec;
+    color: #f4f7ff;
+    font-size: 10px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
 }
 
 /* MAIN */
@@ -118,19 +118,54 @@ h1 {
 /* TARJETA */
 
 .tarjeta {
-
     padding: 28px;
-
     border-radius: 14px;
+    border: 1px solid #263249;
+    background: #111827;
+}
 
-    border: 1px solid #545d69;
+.campos-reserva {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 12px;
+}
 
-    background:
-        linear-gradient(
-            145deg,
-            #29313b,
-            #171a20
-        );
+.campo-reserva {
+    display: grid;
+    gap: 7px;
+}
+
+.campo-reserva label {
+    color: #d8d8df;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.campo-reserva input,
+.campo-reserva select {
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+    padding: 0 10px;
+    border: 1px solid #263249;
+    border-radius: 6px;
+    outline: none;
+    background: #0c1220;
+    color: white;
+    color-scheme: dark;
+}
+
+.campo-reserva input:disabled,
+.campo-reserva select:disabled {
+    cursor: not-allowed;
+    opacity: .65;
+}
+
+.campo-reserva input:focus,
+.campo-reserva select:focus {
+    border-color: #8338ec;
+    box-shadow: 0 0 0 2px #8338ec33;
 }
 
 /* JUEGO */
@@ -145,10 +180,9 @@ h1 {
 }
 
 .portada {
-    width: 68px;
-    height: 68px;
-    min-width: 68px;
-    min-height: 68px;
+    width: 84px;
+    height: 112px;
+    min-width: 84px;
 
     display: flex;
     align-items: center;
@@ -167,9 +201,9 @@ h1 {
     background:
         linear-gradient(
             135deg,
-            #f5e600,
-            #e7a900 48%,
-            #202020 49%
+            #070707,
+            #060606 48%,
+            #050505 49%
         );
 }
 
@@ -180,6 +214,10 @@ h1 {
     display: block;
 }
 
+.portada img[hidden] {
+    display: none;
+}
+
 .juego p {
     color: #aaaeb8;
 
@@ -187,10 +225,6 @@ h1 {
 }
 
 /* DATOS */
-
-.datos {
-    border-top: 1px solid #59616e;
-}
 
 .fila {
     display: flex;
@@ -221,17 +255,11 @@ h1 {
 
 .aviso {
     margin-top: 15px;
-
     padding: 15px;
-
-    border: 1px solid #9690ff;
-
+    border: 1px solid #8338ec;
     border-radius: 9px;
-
     color: #d8d8df;
-
     font-size: 13px;
-
     line-height: 1.5;
 }
 
@@ -245,16 +273,17 @@ h1 {
     gap: 15px;
 }
 
-.botones button {
+.botones button,
+.botones .cancelar {
     height: 48px;
 
     border: none;
 
     border-radius: 8px;
 
-    background: #d8d0ff;
+    background: #8338ec;
 
-    color: #28223a;
+    color: white;
 
     font-weight: bold;
 
@@ -262,20 +291,27 @@ h1 {
 }
 
 .botones .cancelar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.botones .cancelar {
     background: transparent;
 
     color: white;
 
-    border: 1px solid #777b87;
+    border: 1px solid #263249;
 }
 
 @media (max-width: 750px) {
 
-    .buscar {
-        display: none;
+    .contenedor {
+        grid-template-columns: 1fr;
     }
 
-    .contenedor {
+    .campos-reserva {
         grid-template-columns: 1fr;
     }
 
@@ -286,4 +322,55 @@ h1 {
     .fila b {
         text-align: left;
     }
+}
+
+@media (max-width: 460px) {
+    .topbar { gap: 12px; padding: 0 16px; }
+    .brand > span:not(.brand-mark) { display: none; }
+    .search { width: auto; flex: 1; }
+}
+
+.botones button {
+    background: #8338ec;
+    color: white;
+    transition: background-color .2s ease, opacity .2s ease;
+}
+
+.botones button:hover:not(:disabled) {
+    background: #7029d4;
+}
+
+.botones button:disabled {
+    cursor: not-allowed;
+    opacity: .55;
+}
+
+.aviso {
+    border-color: #8338ec;
+}
+
+.tarjeta {
+    border-color: #263249;
+    background: #111827;
+}
+
+.portada {
+    background: linear-gradient(135deg, #f5e600, #e7a900 48%, #202020 49%);
+}
+
+.estado-reserva {
+    margin-top: 15px;
+    color: #d8d8df;
+    font-size: 13px;
+}
+
+.estado-reserva.is-error {
+    color: #ff9a9a;
+}
+
+@media (max-width: 750px) {
+    .buscar {
+        display: none;
+    }
+
 }

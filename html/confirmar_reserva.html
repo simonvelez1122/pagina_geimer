@@ -9,35 +9,40 @@
 
     <title>Confirmar reserva</title>
 
-    <link rel="stylesheet" href="../css/confirmar_reserva.css">
+    <link rel="stylesheet" href="../css/confirmar_reserva.css?v=2">
+    <link rel="stylesheet" href="../css/cuenta.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../js/juegos.js?v=2" defer></script>
+    <script src="../js/confirmar_reserva.js?v=2" defer></script>
+    <script src="../js/cuenta.js" defer></script>
 
 </head>
 
 <body>
 
-<header class="navbar">
+<header class="topbar">
+    <a class="brand" href="principal.html">
+        <img class="brand-mark" src="https://play-lh.googleusercontent.com/cyRQ4zDZ8dNnnCb-hkenWA00Dp96eNhk5L8EfdTC_myJy1bjIyTAz5hV0eXoYYVdTXaCXYVQo_CK0kpgZ4HtPu4" alt="Mando de videojuegos">
+        <span>NEXUS GAMES</span>
+    </a>
 
-    <div class="menu">☰</div>
+    <form class="search" action="Busqued.html" method="get">
+        <span aria-hidden="true">⌕</span>
+        <input
+            type="search"
+            name="q"
+            placeholder="Buscar juegos..."
+            aria-label="Buscar juegos"
+        >
+    </form>
 
-    <div class="logo">🎮</div>
-
-    <h2>NEXUS GAMES</h2>
-
-    <input
-        class="buscar"
-        placeholder="🔍 Buscar juegos..."
-    >
-
-    <button class="cuenta">
-        Mi Cuenta
-    </button>
-
+    <a class="account" href="login.html">Mi Cuenta</a>
 </header>
 
 
 <main>
 
-    <a href="#" class="volver">
+    <a href="escoger_metodo.html" class="volver">
         ← Volver
     </a>
 
@@ -51,7 +56,7 @@
     </p>
 
 
-    <section class="contenedor">
+    <form id="reservation-form" class="contenedor" action="../php/reserva.php" method="post">
 
 
         <div class="tarjeta">
@@ -60,15 +65,17 @@
             <div class="juego">
 
                 <div class="portada">
-                    CYBER<br>2077
+                    <img id="selected-game-cover"
+                        src=""
+                        alt=""
+                        hidden
+                    >
                 </div>
 
                 <div>
-                    <h2>Cyberpunk 2077</h2>
+                    <h2 id="selected-game-name">Selecciona un juego</h2>
 
-                    <p>
-                        🎮 Carreras / Simulación
-                    </p>
+                    <p> Catálogo de Nexus Games</p>
                 </div>
 
             </div>
@@ -76,42 +83,45 @@
 
             <div class="datos">
 
-                <div class="fila">
-                    <span>Establecimiento</span>
-                    <b>Tienda Jhojan</b>
+                <div class="campos-reserva">
+                    <div class="campo-reserva">
+                        <label for="id-usuario">ID de usuario</label>
+                        <input id="id-usuario" name="id_usuario" type="number" min="1" step="1" required>
+                    </div>
+
+                    <div class="campo-reserva">
+                        <label for="id-videojuego">Videojuego</label>
+                        <select id="id-videojuego" name="id_videojuego" required disabled>
+                            <option value="">Cargando juegos...</option>
+                        </select>
+                    </div>
+
+                    <div class="campo-reserva">
+                        <label for="id-tienda">Establecimiento</label>
+                        <select id="id-tienda" name="id_tienda" required disabled>
+                            <option value="">Cargando tiendas...</option>
+                        </select>
+                    </div>
                 </div>
 
                 <div class="fila">
                     <span>Dirección física</span>
-                    <b>
-                        Calle 45 #12-30,
-                        Centro Comercial,
-                        Local 201
-                    </b>
+                    <b id="store-address">Selecciona una tienda</b>
                 </div>
 
                 <div class="fila">
                     <span>Disponibilidad</span>
-                    <b class="verde">
-                        ● Disponible — En stock
-                    </b>
+                    <b class="verde">● Disponible — Reserva por 48 horas</b>
                 </div>
 
                 <div class="fila">
                     <span>Fecha de solicitud</span>
-                    <b>
-                        Septiembre 3, 2026
-                    </b>
+                    <b id="request-date">Se asignará al confirmar</b>
                 </div>
 
                 <div class="fila">
-                    <span>
-                        Monto a pagar en tienda
-                    </span>
-
-                    <b>
-                        $49.99 USD
-                    </b>
+                    <span>Monto a pagar en tienda</span>
+                    <b id="reservation-price">Selecciona un juego</b>
                 </div>
 
             </div>
@@ -125,22 +135,31 @@
 
             </div>
 
+            <div id="reservation-status" class="estado-reserva" role="status" aria-live="polite" hidden></div>
+
         </div>
 
 
         <div class="botones">
 
-            <button>
+            <input id="codigo-apartado" name="codigo_apartado" type="hidden">
+            <input id="fecha-solicitud" name="fecha_solicitud" type="hidden">
+            <input id="fecha-vencimiento" name="fecha_vencimiento" type="hidden">
+            <input id="monto-total" name="monto_total" type="hidden">
+            <input name="estado" type="hidden" value="pending">
+            <input name="metodo_pago" type="hidden" value="efectivo">
+
+            <button id="confirm-reservation" type="submit" disabled>
                 Confirmar reserva
             </button>
 
-            <button class="cancelar">
+            <a class="cancelar" href="escoger_metodo.html">
                 Cancelar
-            </button>
+            </a>
 
         </div>
 
-    </section>
+    </form>
 
 </main>
 

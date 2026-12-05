@@ -4,21 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cyberpunk 2077</title>
-    <link rel="stylesheet" href="../css/descripcion.css">
+    <link rel="stylesheet" href="../css/descripcion.css?v=2">
+    <link rel="stylesheet" href="../css/cuenta.css">
+    <script src="../js/juegos.js?v=2" defer></script>
+    <script src="../js/detalle_juego.js?v=1" defer></script>
+    <script src="../js/busqueda.js" defer></script>
+    <script src="../js/cuenta.js" defer></script>
 </head>
 
 <body>
 
-    <header>
-        <div class="logo">
-            🎮 <span>NERUS GAMES</span>
-        </div>
+    <header class="topbar">
+        <a class="brand" href="principal.html">
+            <img class="brand-mark" src="https://play-lh.googleusercontent.com/cyRQ4zDZ8dNnnCb-hkenWA00Dp96eNhk5L8EfdTC_myJy1bjIyTAz5hV0eXoYYVdTXaCXYVQo_CK0kpgZ4HtPu4" alt="Mando de videojuegos">
+            <span>NEXUS GAMES</span>
+        </a>
 
-        <nav>
-            <a href="#">Inicio</a>
-            <a href="#">Juegos</a>
-            <a href="#">Contacto</a>
-        </nav>
+        <form class="search" action="Busqued.html" method="get">
+            <span aria-hidden="true">⌕</span>
+            <input type="search" name="q" placeholder="Buscar juegos..." aria-label="Buscar juegos">
+        </form>
+
+        <a class="account" href="login.html">Mi Cuenta</a>
     </header>
 
     <main>
@@ -26,31 +33,21 @@
         <section class="juego">
 
             <div class="imagen">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRekeDpwU7xCiO947psRwjCU3Xy0b6WLluSDmkAeOiU5Q&s=10" alt="Cyberpunk 2077">
+                <img id="game-cover" src="" alt="">
+                <div id="game-cover-placeholder" class="image-placeholder" hidden></div>
             </div>
 
             <div class="contenido">
 
-                <span class="categoria">RPG</span>
+                <span id="game-category" class="categoria"></span>
 
-                <h1>Cyberpunk 2077</h1>
+                <h1 id="game-title">Cargando juego...</h1>
 
                 <div class="botones">
-                    <button>Detalles</button>
-                    <button>Comprar ahora</button>
+                    <a id="buy-game-link" href="escoger_metodo.html">Comprar ahora</a>
                 </div>
 
-                <p>
-                    Cyberpunk 2077 es un RPG de acción y aventura en un mundo abierto
-                    ambientado en Night City, una megalópolis obsesionada con el poder,
-                    el glamour y las modificaciones corporales.
-                </p>
-
-                <p>
-                    Juegas como V, un mercenario que busca hacerse un nombre en las
-                    peligrosas calles de Night City mientras descubre los secretos
-                    de este enorme mundo futurista.
-                </p>
+                <p id="game-description"></p>
 
             </div>
 
@@ -59,31 +56,12 @@
 
         <section class="requisitos">
 
-            <h2>Requisitos del Sistema (PC)</h2>
+            <h2>Requisitos</h2>
 
             <div class="contenedor-requisitos">
-
                 <div class="tarjeta">
-                    <h3>Requisitos Mínimos</h3>
-
-                    <p><strong>SO:</strong> Windows 10 64-bit</p>
-                    <p><strong>Procesador:</strong> Intel Core i7-6700 / AMD Ryzen 5 1600</p>
-                    <p><strong>Memoria:</strong> 12 GB RAM</p>
-                    <p><strong>Gráficos:</strong> NVIDIA GTX 1060 6GB / AMD RX 580 8GB</p>
-                    <p><strong>Almacenamiento:</strong> 70 GB disponibles</p>
+                    <p id="game-requirements">No se registraron requisitos para este juego.</p>
                 </div>
-
-
-                <div class="tarjeta">
-                    <h3>Requisitos Recomendados</h3>
-
-                    <p><strong>SO:</strong> Windows 10 64-bit</p>
-                    <p><strong>Procesador:</strong> Intel Core i7-12700 / AMD Ryzen 7 7800X3D</p>
-                    <p><strong>Memoria:</strong> 16 GB RAM</p>
-                    <p><strong>Gráficos:</strong> GeForce RTX 2060 / Radeon RX 5700 XT</p>
-                    <p><strong>Almacenamiento:</strong> 70 GB SSD disponibles</p>
-                </div>
-
             </div>
 
         </section>

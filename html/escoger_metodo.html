@@ -5,7 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nexus Games - Comprar juego</title>
 
-    <link rel="stylesheet" href="../css/escoger_metodo.css">
+    <link rel="stylesheet" href="../css/escoger_metodo.css?v=2">
+    <link rel="stylesheet" href="../css/cuenta.css">
+    <script src="../js/juegos.js?v=2" defer></script>
+    <script src="../js/escoger_metodo.js?v=1" defer></script>
+    <script src="../js/busqueda.js" defer></script>
+    <script src="../js/cuenta.js" defer></script>
 </head>
 
 <body>
@@ -13,26 +18,18 @@
     <div class="pagina">
 
         <!-- BARRA SUPERIOR -->
-        <header class="navbar">
+        <header class="topbar">
+            <a class="brand" href="principal.html">
+                <img class="brand-mark" src="https://play-lh.googleusercontent.com/cyRQ4zDZ8dNnnCb-hkenWA00Dp96eNhk5L8EfdTC_myJy1bjIyTAz5hV0eXoYYVdTXaCXYVQo_CK0kpgZ4HtPu4" alt="Mando de videojuegos">
+                <span>NEXUS GAMES</span>
+            </a>
 
-            <div class="menu">☰</div>
+            <form class="search" action="Busqued.html" method="get">
+                <span aria-hidden="true">⌕</span>
+                <input type="search" name="q" placeholder="Buscar juegos..." aria-label="Buscar juegos">
+            </form>
 
-            <div class="logo">🎮</div>
-
-            <div class="nombre">
-                NEXUS GAMES
-            </div>
-
-            <input
-                type="text"
-                class="buscador"
-                placeholder="🔍 Buscar juegos..."
-            >
-
-            <button class="cuenta">
-                Mi Cuenta
-            </button>
-
+            <a class="account" href="login.html">Mi Cuenta</a>
         </header>
 
 
@@ -43,31 +40,24 @@
 
                 <div class="portada">
                     <img
-                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgJbCkyu-0Fkr-ZbyK3rmgUzpo87wIIT8U6zC46fibD5jlz9wCOJ0WzBrld_r3V6CYeiAbs-1Omfmfu5FjtVUdFp8UYL6as7xjVTDAAftcgQ&s=10"
-                        alt="Portada de Cyberpunk 2077"
+                        id="selected-game-cover"
+                        src=""
+                        alt=""
+                        hidden
                     >
                 </div>
 
                 <div class="info-juego">
 
-                    <h2>Cyberpunk 2077</h2>
-
-                    <p>
-                        Tienda seleccionada:
-                        <strong>Tienda Jhojan</strong>
-                    </p>
-
-                    <span class="disponible">
-                        ● Disponible
-                    </span>
-
+                    <h2 id="selected-game-title">Cargando juego...</h2>
+                    
                 </div>
 
                 <div class="precio">
 
                     <small>Precio en tienda</small>
 
-                    $49.99 USD
+                    <span id="selected-game-price">Cargando precio...</span>
 
                 </div>
 
@@ -93,9 +83,7 @@
                 <!-- OPCIÓN 1 -->
                 <div class="tarjeta">
 
-                    <div class="icono">
-                        💵
-                    </div>
+                   
 
                     <h2>
                         Pagar en tienda
@@ -113,9 +101,9 @@
                         <li>Compra física inmediata</li>
                     </ul>
 
-                    <button class="boton">
+                    <a class="boton reservation-link" href="confirmar_reserva.html">
                         Continuar
-                    </button>
+                    </a>
 
                 </div>
 
@@ -123,9 +111,7 @@
                 <!-- OPCIÓN 2 -->
                 <div class="tarjeta seleccionada">
 
-                    <div class="icono">
-                        📦
-                    </div>
+                
 
                     <h2>
                         Reservar para recoger
@@ -143,9 +129,9 @@
                         <li>Paga al retirar tu videojuego</li>
                     </ul>
 
-                    <button class="boton">
+                    <a class="boton reservation-link" href="confirmar_reserva.html">
                         Reservar juego
-                    </button>
+                    </a>
 
                 </div>
 
